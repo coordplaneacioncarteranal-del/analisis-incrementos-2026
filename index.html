@@ -128,8 +128,8 @@
     <button class="tab" data-tab="retiros">2. Retirados Sin Pago</button>
     <button class="tab" data-tab="adelantados">3. Clientes Adelantados</button>
     <button class="tab" data-tab="consolidado" style="display:none">4. Balance General del Año</button>
-    <button class="tab" data-tab="historico">4. Comparación con Reporte Anterior</button>
-    <button class="tab" data-tab="variacion">5. Disminución de Cuota</button>
+    <button class="tab" data-tab="historico" style="display:none">4. Comparación con Reporte Anterior</button>
+    <button class="tab" data-tab="variacion">4. Disminución de Cuota</button>
   </div>
 
   <!-- TAB 1 -->
@@ -491,7 +491,7 @@ function renderAll() {
   document.getElementById('brecha-nota-gerencial').innerHTML = `
     <strong>Cómo leer este cuadro (guía rápida):</strong><br>
     • <strong>Retirados y Adelantados (${fmtC(noCobTotP)}):</strong> explican la mayor parte de la diferencia frente al presupuesto inicial. Los <em>adelantados</em> (${fmtC(adeTotP)}) no son pérdida, sino clientes que ya habían pagado por anticipado.<br>
-    • <strong>Pagaron sin incremento (${fmtC(siTotP)}) vs Disminución de cuota (${fmtC(dismIncP)} en incremento):</strong> <em>Pagaron sin incremento</em> refleja lo que entró de menos en caja ese mes (por abonos parciales o pagos con tarifa menor); su causa principal es la <strong>disminución de cuota en el contrato</strong> (retiro de beneficiarios, reducción a tarifa 2025 o incremento parcial, detallado en la <em>Pestaña 5 (Disminución de Cuota)</em>).<br>
+    • <strong>Pagaron sin incremento (${fmtC(siTotP)}) vs Disminución de cuota (${fmtC(dismIncP)} en incremento):</strong> <em>Pagaron sin incremento</em> refleja lo que entró de menos en caja ese mes (por abonos parciales o pagos con tarifa menor); su causa principal es la <strong>disminución de cuota en el contrato</strong> (retiro de beneficiarios, reducción a tarifa 2025 o incremento parcial, detallado en la <em>Pestaña 4 (Disminución de Cuota)</em>).<br>
     • <strong>Pagos múltiples (+${fmtC(multiTotP)}):</strong> clientes que pagaron 2 o más cuotas en el mes compensan los menores pagos y llevan el cumplimiento real en dinero al <strong>${fmtP(100*recTotP/Math.max(1,metaCobTot))}</strong>.
   `;
 
