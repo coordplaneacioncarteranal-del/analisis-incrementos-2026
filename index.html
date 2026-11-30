@@ -465,26 +465,35 @@ function renderAll() {
     </div>
   `;
 
+  const pctAdeB = brechaTot > 0 ? (100 * adeTotP / brechaTot).toFixed(1) + '% de la diferencia' : '—';
+  const pctRetB = brechaTot > 0 ? (100 * retTotP / brechaTot).toFixed(1) + '% de la diferencia' : '—';
+  const pctOpB  = brechaTot > 0 && brechaOp > 0 ? (100 * brechaOp / brechaTot).toFixed(1) + '% de la diferencia' : '';
+
   document.getElementById('brecha-summary-cards').innerHTML = `
     <div class="fstep" style="border-color:#1e3a5f">
       <div class="t">Diferencia Total vs Presupuesto</div>
       <div class="n" style="color:#0f2547;margin:4px 0">${fmtC(brechaTot)}</div>
-      <div style="font-size:11px;color:#64748b">${pctM(brechaTot)} de lo presupuestado</div>
+      <div style="font-size:11px;color:#64748b">${pctM(brechaTot)} del presupuesto inicial</div>
     </div>
     <div class="fstep" style="border-color:#7c3aed">
-      <div class="t">Explicado por Retiros + Adelantados</div>
-      <div class="n" style="color:#7c3aed;margin:4px 0">${fmtC(noCobTotP)}</div>
-      <div style="font-size:11px;color:#5b21b6">${brechaTot>0?pctNoCobDeBrecha.toFixed(1)+'% de la diferencia':'—'} · Dinero no cobrable ese mes</div>
+      <div class="t">Por Clientes Adelantados</div>
+      <div class="n" style="color:#7c3aed;margin:4px 0">${fmtC(adeTotP)}</div>
+      <div style="font-size:11px;color:#5b21b6"><strong>${pctAdeB}</strong> · Prom. ${fmtN(avgAdel)} clientes/mes (ya pagos antes)</div>
+    </div>
+    <div class="fstep" style="border-color:#ef4444">
+      <div class="t">Por Clientes Retirados</div>
+      <div class="n" style="color:#dc2626;margin:4px 0">${fmtC(retTotP)}</div>
+      <div style="font-size:11px;color:#991b1b"><strong>${pctRetB}</strong> · Prom. ${fmtN(avgRetC)} clientes/mes (bajas sin pago)</div>
     </div>
     <div class="fstep" style="border-color:#d97706">
       <div class="t">Impacto por Disminución de Cuota</div>
       <div class="n" style="color:#d97706;margin:4px 0">-${fmtC(dismIncP)}</div>
-      <div style="font-size:11px;color:#92400e">Prom. ${fmtN(dismCtosProm)} clientes/mes bajaron su tarifa (-${fmtC(dismCuotaP)} en cuota total)</div>
+      <div style="font-size:11px;color:#92400e">Prom. ${fmtN(dismCtosProm)} clientes/mes bajaron su tarifa (-${fmtC(dismCuotaP)} en cuota)</div>
     </div>
-    <div class="fstep" style="border-color:${brechaOp<=0?'#059669':'#dc2626'}">
+    <div class="fstep" style="border-color:${brechaOp<=0?'#059669':'#b45309'}">
       <div class="t">${brechaOp<=0?'Por Encima de la Meta Cobrable':'Diferencia Real Pendiente'}</div>
-      <div class="n" style="color:${brechaOp<=0?'#059669':'#dc2626'};margin:4px 0">${brechaOp<=0?'+'+fmtC(-brechaOp):fmtC(brechaOp)}</div>
-      <div style="font-size:11px;color:#64748b">${brechaOp<=0?'Se superó la meta real cobrable':'Solo '+(100*brechaOp/Math.max(1,metaCobTot)).toFixed(1)+'% pendiente de lo cobrable'}</div>
+      <div class="n" style="color:${brechaOp<=0?'#059669':'#b45309'};margin:4px 0">${brechaOp<=0?'+'+fmtC(-brechaOp):fmtC(brechaOp)}</div>
+      <div style="font-size:11px;color:#64748b">${brechaOp<=0?'Se superó la meta real cobrable':'<strong>'+pctOpB+'</strong> · Solo '+(100*brechaOp/Math.max(1,metaCobTot)).toFixed(1)+'% de lo cobrable'}</div>
     </div>
   `;
 
